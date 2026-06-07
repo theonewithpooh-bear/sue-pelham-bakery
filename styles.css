@@ -1,0 +1,356 @@
+/* ============================================================================
+   S. PELHAM — home baking, on Greenwich Mean Time.
+   The look is pulled from the objects in the photographs, not from "bakery":
+     - paper:   the cream enamel of the 1974 oven and the Formica table
+     - rules:   the faint blue feint-lines of the Silvine order pad
+     - blue:    looping biro — the spine, the clock, and Sue's own hand
+     - purple:  the Quality Street tin the cash goes in (the porch / paying)
+     - red:     the gingham tea towel on the oven that runs hot top-left (hot / gone)
+   Type is the speaking-clock / departures-board world ("the only time that
+   matters"), never an editorial serif.
+   ========================================================================== */
+
+:root{
+  --paper:      #e9e1cd;   /* oven enamel / Formica cream            */
+  --paper-deep: #ded3b9;
+  --soot:       #211c15;   /* warm near-black, not pure black        */
+  --soot-soft:  #5b5443;
+  --biro:       #1d3b8f;   /* ballpoint blue — primary structure     */
+  --biro-bright:#2c52d6;
+  --quality:    #6b2566;   /* Quality Street purple — porch / paying */
+  --gingham:    #b5322b;   /* tea-towel / geranium red — hot / gone  */
+  --kraft:      #8a5a2b;   /* brown-paper parcels                    */
+  --line:   60px;          /* x of the 0° meridian from the edge     */
+  --east:   104px;         /* x where content begins (east of line)  */
+  --measure: 660px;        /* reading measure east of the line       */
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --body: "Public Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --hand: "Caveat", "Segoe Script", cursive;
+}
+
+*{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  margin:0;
+  padding: 40px var(--east) 0 var(--east);
+  font-family: var(--body);
+  font-weight:400;
+  font-size: clamp(16px, 1.05rem + 0.1vw, 18px);
+  line-height:1.55;
+  color: var(--soot);
+  background-color: var(--paper);
+  /* feint blue ruled lines of the Silvine pad, very faint, plus enamel mottle */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 33px,
+      rgba(29,59,143,.07) 33px 34px),
+    radial-gradient(140% 90% at 78% -10%, rgba(255,255,255,.55), transparent 60%);
+  background-attachment: fixed, fixed;
+}
+
+/* ---- the 0° meridian: a fixed biro line; the page travels east of it -------- */
+.meridian{
+  position:fixed; top:0; bottom:0; left:var(--line);
+  width:2px; background:var(--biro);
+  z-index:5;
+}
+.meridian::before{ /* the survey ticks down the line */
+  content:""; position:absolute; inset:0; left:-3px; width:8px;
+  background-image: repeating-linear-gradient(to bottom,
+    var(--biro) 0 1px, transparent 1px 24px);
+  opacity:.5;
+}
+.meridian__label{
+  position:absolute; top:14px; left:9px;
+  transform-origin:left top; transform:rotate(90deg);
+  font-family:var(--mono); font-size:11px; letter-spacing:.18em;
+  color:var(--biro); white-space:nowrap;
+}
+
+.skip{
+  position:absolute; left:-9999px; top:0;
+  background:var(--biro); color:#fff; padding:10px 14px; z-index:20;
+  font-family:var(--mono); font-size:13px;
+}
+.skip:focus{ left:8px; top:8px; }
+
+/* every major run of content is held to a measure, pushed east of the line */
+.console, main, .foot{ max-width: calc(var(--east) + var(--measure)); }
+.block__body, .clock, .verdict, .daystrip, .portrait, .bells, .coords, .wordmark{
+  max-width: var(--measure);
+}
+
+/* ============================ THE CONSOLE (masthead) ====================== */
+.coords{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.16em;
+  color:var(--biro); margin:0 0 22px; line-height:1.7;
+  text-transform:uppercase;
+}
+
+.wordmark{ margin:0 0 30px; line-height:.98; }
+.wordmark span{
+  display:block; font-family:var(--mono); font-weight:500;
+  font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing:.02em; color:var(--soot);
+}
+.wordmark small{
+  display:block; margin-top:12px;
+  font-family:var(--mono); font-weight:400;
+  font-size: clamp(.72rem, 1.6vw, .9rem); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--soot-soft);
+}
+
+/* ---- the clock: this site IS a clock, on GMT ----------------------------- */
+.clock{ margin:0 0 6px; }
+.clock__face{ display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+.clock__now{
+  font-family:var(--mono); font-weight:500;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(3rem, 12vw, 6rem); line-height:1;
+  color:var(--biro); letter-spacing:.01em;
+}
+.clock__zone{
+  font-family:var(--mono); font-size:1.1rem; letter-spacing:.3em;
+  color:var(--soot); align-self:center;
+  border:2px solid var(--soot); padding:3px 9px;
+}
+.clock__bst{
+  font-family:var(--body); font-style:italic; font-size:.92rem;
+  color:var(--gingham); margin:8px 0 0; min-height:1.3em; font-weight:600;
+}
+
+/* the six Greenwich pips — clickable, plays the time signal (no autoplay) */
+.pips{
+  display:inline-flex; align-items:flex-end; gap:5px; height:34px;
+  align-self:center; background:none; border:0; cursor:pointer; padding:6px 2px;
+}
+.pips span{ width:5px; height:10px; background:var(--soot); display:block; }
+.pips span.long{ height:22px; background:var(--gingham); }
+.pips:hover span{ background:var(--biro); }
+.pips:hover span.long{ background:var(--gingham); }
+.pips.ringing span{ animation: pip .6s steps(1) infinite; }
+
+/* ---- the verdict: the five-second answer -------------------------------- */
+.verdict{ margin:26px 0 0; border-top:3px solid var(--soot); padding-top:22px; }
+.verdict__line{
+  font-family:var(--body); font-weight:800;
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem); line-height:1.1; margin:0;
+  letter-spacing:-.01em;
+}
+.verdict__line .on{ color:var(--gingham); }
+.verdict__line .cold{ color:var(--biro); }
+.verdict__sub{
+  font-family:var(--mono); font-size:.92rem; color:var(--soot-soft);
+  margin:12px 0 0; letter-spacing:.04em;
+}
+
+/* ---- the phone CTA: the only way in ------------------------------------- */
+.phone{
+  display:block; margin:24px 0 0; text-decoration:none; color:inherit;
+  border:3px solid var(--biro); background:rgba(29,59,143,.05);
+  padding:18px 20px; transition:background .12s, transform .12s;
+}
+.phone:hover{ background:rgba(29,59,143,.12); }
+.phone:active{ transform:translateY(1px); }
+.phone__pre, .phone__post{
+  display:block; font-family:var(--mono); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--soot-soft); font-size:.72rem;
+}
+.phone__pre{ margin-bottom:8px; color:var(--biro); }
+.phone__post{ margin-top:10px; text-transform:none; letter-spacing:.02em; }
+.phone__num{
+  display:block; font-family:var(--mono); font-weight:500; color:var(--biro);
+  font-size: clamp(2rem, 7vw, 3.2rem); line-height:1; letter-spacing:.01em;
+}
+.phone__num span{ color:var(--soot); }
+.phone--big{ margin-top:30px; border-width:4px; }
+
+/* ---- the day-strip: a timetable of one bake, with a marker on "now" ------ */
+.daystrip{ margin:40px 0 0; }
+.daystrip__track{ position:relative; padding-top:30px; }
+.daystrip__track::before{ /* the 06:00→18:00 rail */
+  content:""; position:absolute; left:0; right:0; top:42px; height:2px;
+  background:var(--soot);
+}
+.daystrip__stops{
+  list-style:none; margin:0; padding:0; position:relative;
+  display:block; height:54px;
+}
+.daystrip__stops li{
+  position:absolute; top:30px; left:calc(var(--at) * 100%);
+  transform:translateX(-50%); text-align:center;
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--soot-soft); width:74px;
+}
+.daystrip__stops li::before{
+  content:""; display:block; width:9px; height:9px; margin:0 auto 8px;
+  background:var(--paper); border:2px solid var(--soot); border-radius:50%;
+}
+.daystrip__stops li span{ display:block; color:var(--soot); font-size:.74rem; }
+.daystrip__marker{
+  position:absolute; top:8px; left:0; transform:translateX(-50%);
+  z-index:3; transition:left .6s ease;
+}
+.daystrip__marker b{
+  display:block; font-family:var(--mono); font-size:.62rem; letter-spacing:.12em;
+  text-transform:uppercase; color:#fff; background:var(--gingham);
+  padding:2px 6px; white-space:nowrap;
+}
+.daystrip__marker::after{
+  content:""; display:block; width:0; height:0; margin:2px auto 0;
+  border-left:6px solid transparent; border-right:6px solid transparent;
+  border-top:8px solid var(--gingham);
+}
+
+/* ---- the portrait ------------------------------------------------------- */
+.portrait{ margin:46px 0 0; }
+.portrait img, .plate img{
+  display:block; width:100%; height:auto;
+  border:1px solid rgba(33,28,21,.25);
+  box-shadow: 5px 6px 0 rgba(33,28,21,.12);
+}
+.portrait figcaption{ margin-top:12px; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; }
+
+.stamp{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.1em;
+  color:#fff; background:var(--soot); padding:3px 7px; white-space:nowrap;
+}
+figcaption{ font-family:var(--mono); font-size:.8rem; color:var(--soot-soft); line-height:1.5; }
+
+.hand{ font-family:var(--hand); font-weight:600; color:var(--biro-bright);
+  font-size:1.5rem; line-height:1.1; }
+.hand--big{ font-size: clamp(1.8rem, 5vw, 2.6rem); display:block; margin:24px 0 0;
+  transform:rotate(-1.4deg); }
+
+/* ============================ THE DAY (timeline) ========================= */
+main{ margin-top:18px; }
+
+.block{ position:relative; padding:46px 0 6px; }
+.tick{
+  position:relative; margin:0 0 18px;
+  font-family:var(--mono); font-weight:500; font-size:.86rem;
+  letter-spacing:.12em; color:var(--biro); text-transform:uppercase;
+}
+.tick span{ font-size:1.15rem; color:var(--soot); }
+.tick::before{ /* the dot where this hour meets the meridian line */
+  content:""; position:absolute; top:50%; left:calc(var(--line) - var(--east));
+  width:11px; height:11px; margin-top:-6px;
+  background:var(--biro); border:2px solid var(--paper); border-radius:50%;
+}
+.tick::after{ /* the connector from the line to the label */
+  content:""; position:absolute; top:50%; height:2px;
+  left:calc(var(--line) - var(--east) + 11px);
+  width:calc(var(--east) - var(--line) - 16px);
+  background:var(--biro); opacity:.5;
+}
+
+.block__body h2{
+  font-family:var(--body); font-weight:800;
+  font-size: clamp(1.9rem, 5.5vw, 3rem); line-height:1.02; margin:0 0 12px;
+  letter-spacing:-.015em;
+}
+.lede{ font-size:1.15rem; line-height:1.45; margin:0 0 14px; max-width:54ch; }
+.note{ font-family:var(--mono); font-size:.82rem; color:var(--soot-soft);
+  letter-spacing:.02em; max-width:60ch; }
+.block p{ max-width:62ch; }
+
+/* the ¼-turn divider — the oven ritual, repeated down the day */
+.turn{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--soot-soft);
+  display:flex; align-items:center; gap:12px; margin:18px 0 0; padding:6px 0;
+}
+.turn::after{ content:""; flex:1; height:1px;
+  background:repeating-linear-gradient(to right, var(--soot-soft) 0 6px, transparent 6px 12px); }
+.turn__tin{ color:var(--gingham); font-size:1.2rem; display:inline-block;
+  transition:transform .5s cubic-bezier(.6,0,.2,1); }
+.turn:hover .turn__tin{ transform:rotate(90deg); }
+
+/* the menu, as oven-times and shelf positions */
+.bakes{ list-style:none; margin:22px 0; padding:0; border-top:2px solid var(--soot); }
+.bakes__row{
+  display:grid; grid-template-columns: 1fr auto;
+  gap:2px 18px; align-items:baseline;
+  padding:14px 0; border-bottom:1px solid rgba(33,28,21,.22);
+}
+.bakes__name{ font-weight:600; font-size:1.1rem; }
+.bakes__name em{ display:block; font-weight:400; font-style:normal;
+  font-size:.86rem; color:var(--soot-soft); margin-top:2px; }
+.bakes__time{ font-family:var(--mono); font-weight:500; color:var(--biro);
+  font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bakes__shelf{ grid-column:1 / -1; font-family:var(--mono); font-size:.74rem;
+  letter-spacing:.04em; color:var(--soot-soft); }
+.bakes__row--star{ background:rgba(107,37,102,.07); padding-left:12px;
+  margin-left:-12px; border-left:4px solid var(--quality); }
+.bakes__row--star .bakes__name{ color:var(--quality); }
+
+.plates{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:8px; }
+.plate{ margin:0; }
+.plate figcaption{ margin-top:10px; }
+.plate--wide{ margin-top:8px; }
+
+.block--gone .block__body h2{ color:var(--gingham); }
+.block--gone .lede{ font-weight:600; }
+
+/* ============================ "the bells" radius ========================= */
+.bells{
+  margin:64px 0 0; padding:34px 0; border-top:3px solid var(--soot);
+  display:grid; grid-template-columns:160px 1fr; gap:30px; align-items:center;
+}
+.bells__rings{ position:relative; width:150px; height:150px; }
+.bells__rings span{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  border:2px solid var(--biro); border-radius:50%; opacity:.55;
+}
+.bells__rings span:nth-child(1){ width:150px; height:150px; opacity:.22; }
+.bells__rings span:nth-child(2){ width:100px; height:100px; opacity:.4; }
+.bells__rings span:nth-child(3){ width:54px; height:54px; opacity:.65; }
+.bells__rings b{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:var(--mono); font-weight:500; color:var(--biro); font-size:1rem;
+  background:var(--paper); padding:2px 4px;
+}
+.bells__text h2{ font-family:var(--body); font-weight:800;
+  font-size:clamp(1.7rem,5vw,2.6rem); margin:0 0 10px; line-height:1.04; }
+
+/* ============================ how to order =============================== */
+.order{ border-top:3px solid var(--soot); margin-top:64px; }
+.facts{ margin:28px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:0; border:2px solid var(--soot); }
+.facts div{ padding:14px 16px; border-right:2px solid var(--soot); border-bottom:2px solid var(--soot); }
+.facts div:nth-child(2n){ border-right:0; }
+.facts div:nth-child(n+3){ border-bottom:0; }
+.facts dt{ font-family:var(--mono); font-size:.68rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--biro); margin-bottom:5px; }
+.facts dd{ margin:0; font-weight:600; }
+.disclaimer{ font-family:var(--mono); font-size:.72rem; color:var(--soot-soft);
+  margin-top:18px; max-width:62ch; }
+
+/* ============================ footer ==================================== */
+.foot{ margin:70px 0 0; border-top:3px solid var(--soot); padding:24px 0 60px; }
+.foot p{ margin:0 0 6px; font-family:var(--mono); font-size:.78rem;
+  letter-spacing:.08em; color:var(--soot); }
+.foot__pips{ color:var(--gingham); font-size:1rem; letter-spacing:.3em; }
+.foot__small{ color:var(--soot-soft); text-transform:none; letter-spacing:.04em; }
+
+/* ============================ responsive ================================ */
+@media (max-width: 760px){
+  :root{ --line:18px; --east:42px; }
+  body{ padding-top:26px; }
+  .meridian__label{ font-size:9px; left:8px; }
+  .clock__face{ gap:10px; }
+  .plates{ grid-template-columns:1fr; }
+  .bells{ grid-template-columns:1fr; gap:18px; }
+  .facts{ grid-template-columns:1fr; }
+  .facts div{ border-right:0 !important; border-bottom:2px solid var(--soot) !important; }
+  .facts div:last-child{ border-bottom:0 !important; }
+  .daystrip__stops li{ width:58px; font-size:.58rem; }
+  .daystrip__stops li span{ font-size:.66rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+
+@keyframes pip{ 0%{ background:var(--gingham);} 50%{ background:var(--soot);} }

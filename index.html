@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>S. Pelham — home baking, East Grinstead, on Greenwich Mean Time</title>
+<meta name="description" content="Sue Pelham bakes alone in East Grinstead, Tuesdays and Fridays only, on Greenwich Mean Time. Lemon &amp; caraway drizzle, gypsy creams, sponges and scones. Phone the landline. No app, no basket. When it's gone, it's gone." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;600;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+<!-- The 0° meridian. The spine the whole page hangs east of, because Sue's house
+     sits a few hundred yards east of the Prime Meridian, which runs through her town. -->
+<div class="meridian" aria-hidden="true">
+  <span class="meridian__label">0&deg;&thinsp;0&prime;&thinsp;0&Prime; &middot; PRIME MERIDIAN</span>
+</div>
+
+<a class="skip" href="#order">Skip to how to order</a>
+
+<header class="console" id="top">
+  <p class="coords">LONGITUDE&nbsp;ZERO RUNS THROUGH EAST&nbsp;GRINSTEAD &middot; HER KITCHEN IS 380&nbsp;YARDS EAST OF THE LINE</p>
+
+  <h1 class="wordmark"><span>S.&nbsp;PELHAM</span><small>HOME BAKING &mdash; EAST GRINSTEAD, RH19 &middot; since Ron died, 2011</small></h1>
+
+  <!-- The clock console. The site IS a clock, on GMT, because everything here is
+       "baked on Greenwich Mean Time — the only time that matters." -->
+  <section class="clock" aria-label="The time, on Greenwich Mean Time">
+    <div class="clock__face">
+      <button class="pips" id="pips" type="button" aria-label="Sound the Greenwich time signal">
+        <span></span><span></span><span></span><span></span><span></span><span class="long"></span>
+      </button>
+      <time class="clock__now" id="clock" datetime="">--:--:--</time>
+      <span class="clock__zone">GMT</span>
+    </div>
+    <p class="clock__bst" id="bstnote">&nbsp;</p>
+  </section>
+
+  <!-- The five-second answer: who, what, where, when, and whether you can get one today. -->
+  <section class="verdict" aria-live="polite">
+    <p class="verdict__line" id="verdict">Working out whether the oven&rsquo;s on&hellip;</p>
+    <p class="verdict__sub" id="verdictsub"></p>
+    <a class="phone" id="phone" href="tel:+441342000000">
+      <span class="phone__pre">TO ORDER, PHONE THE LANDLINE</span>
+      <span class="phone__num">01342&nbsp;<span>000&nbsp;000</span></span>
+      <span class="phone__post">no app &middot; no form &middot; no basket &middot; she writes it in the book and reads it back twice</span>
+    </a>
+  </section>
+
+  <!-- The day-strip: a timetable of one baking day, 06:00 to 18:00, with a marker
+       riding to the real GMT time. A bakery that shows you where in the bake you are. -->
+  <section class="daystrip" aria-label="Where we are in today's bake">
+    <div class="daystrip__track" id="track">
+      <span class="daystrip__marker" id="marker" hidden><b>now</b></span>
+      <ol class="daystrip__stops">
+        <li style="--at:0.014"><span>06:10</span>oven lit</li>
+        <li style="--at:0.083"><span>07:00</span>tins in</li>
+        <li style="--at:0.458"><span>11:30</span>cooling</li>
+        <li style="--at:0.750"><span>15:00</span>to the porch</li>
+        <li style="--at:1"><span>18:00</span>gone</li>
+      </ol>
+    </div>
+  </section>
+
+  <figure class="portrait">
+    <img src="images/sue-portrait.jpg" width="2528" height="1696" alt="Sue Pelham at her kitchen counter, mid-bake, sieving flour into a sponge tin. A lilac cardigan and a floral apron, a Roberts radio and a red geranium on the windowsill, a Homepride flour box and a Stork tub beside her." />
+    <figcaption><span class="stamp">SUE &middot; TUE 07:41 GMT</span><span class="hand">&ldquo;I don&rsquo;t do trends, love. I do Tuesdays and Fridays.&rdquo;</span></figcaption>
+  </figure>
+</header>
+
+<main>
+
+  <!-- THE DAY. The navigation is the hours of a baking day, not Menu / About / Contact. -->
+  <section class="block" id="lit">
+    <p class="tick"><span>06:10</span> GMT</p>
+    <div class="block__body">
+      <h2>She lights it.</h2>
+      <p class="lede">A cream 1974 New&nbsp;World gas cooker, older than three of her grandchildren. She will not have a new one.</p>
+      <p>The top-left runs hot. There is no thermostat she trusts but her own arm. The oven&rsquo;s quirks govern the baking, not a book &mdash; which is why everything below is timed and turned, not measured into fashion.</p>
+      <figure class="plate plate--wide">
+        <img src="images/gas-oven.jpg" loading="lazy" width="2400" height="1792" alt="The cream 1974 New World gas cooker, oven door open, a sponge baking inside in the orange glow. A red gingham tea towel hangs on the door handle; a matchbox sits on the hotplate. A cheap camera has stamped 26 09 17:33 in the corner." />
+        <figcaption><span class="stamp">THE OVEN &middot; 26&nbsp;SEP 17:33</span> Photographed on whatever camera was in the drawer. The date stamp stays.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="turn" aria-hidden="true"><span class="turn__tin">&#9707;</span> &frac14; turn &middot; +18&nbsp;min &middot; the top-left catches</div>
+
+  <section class="block" id="tins">
+    <p class="tick"><span>07:00</span> GMT</p>
+    <div class="block__body">
+      <h2>First tins in.</h2>
+      <p class="lede">This is the whole repertoire. It is deliberately old-fashioned. There is no sourdough. There are no cronuts. Don&rsquo;t ask.</p>
+      <p class="note">Listed the way Sue thinks of them &mdash; by how long they want and where they sit in <em>that</em> oven, with a quarter-turn at the eighteen-minute mark. Always.</p>
+
+      <ol class="bakes">
+        <li class="bakes__row bakes__row--star">
+          <span class="bakes__name">Lemon &amp; caraway drizzle loaf <em>the one people phone for</em></span>
+          <span class="bakes__time">50&nbsp;min</span>
+          <span class="bakes__shelf">middle shelf, away from the hot corner</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Gypsy creams <em>oaty, sandwiched with chocolate buttercream</em></span>
+          <span class="bakes__time">12&nbsp;min</span>
+          <span class="bakes__shelf">top shelf, watch them</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Victoria sponge</span>
+          <span class="bakes__time">25&nbsp;min</span>
+          <span class="bakes__shelf">two tins, swap them over</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Chocolate sponge</span>
+          <span class="bakes__time">28&nbsp;min</span>
+          <span class="bakes__shelf">middle</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Scones <em>plain, six to a batch</em></span>
+          <span class="bakes__time">14&nbsp;min</span>
+          <span class="bakes__shelf">high, hot</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Fairy cakes</span>
+          <span class="bakes__time">15&nbsp;min</span>
+          <span class="bakes__shelf">middle, in cases</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Lardy cake</span>
+          <span class="bakes__time">30&nbsp;min</span>
+          <span class="bakes__shelf">low, let it catch a little</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Seed cake <em>caraway again; she likes caraway</em></span>
+          <span class="bakes__time">45&nbsp;min</span>
+          <span class="bakes__shelf">middle</span>
+        </li>
+        <li class="bakes__row">
+          <span class="bakes__name">Coconut macaroons</span>
+          <span class="bakes__time">18&nbsp;min</span>
+          <span class="bakes__shelf">top, on rice paper</span>
+        </li>
+      </ol>
+      <p class="note">No prices on a page. You phone, she tells you, it&rsquo;s fair, and it has never once gone up to keep pace with anything.</p>
+    </div>
+  </section>
+
+  <div class="turn" aria-hidden="true"><span class="turn__tin">&#9707;</span> &frac14; turn &middot; +18&nbsp;min &middot; the top-left catches</div>
+
+  <section class="block" id="cooling">
+    <p class="tick"><span>11:30</span> GMT</p>
+    <div class="block__body">
+      <h2>Out to cool.</h2>
+      <p class="lede">On a wire rack on the Formica, by the window where the bird feeder is. Radio&nbsp;2 on the Roberts. Condensation on the glass.</p>
+      <div class="plates">
+        <figure class="plate">
+          <img src="images/gypsy-creams.jpg" loading="lazy" width="2048" height="2048" alt="A batch of gypsy creams cooling on a wire rack on the Formica table, sandwiched with chocolate buttercream, a Stork tub and two forks beside them, Sue reflected faintly in the window behind." />
+          <figcaption><span class="stamp">GYPSY CREAMS &middot; 11:52</span> Cooling. You cannot rush a gypsy cream and you shouldn&rsquo;t try.</figcaption>
+        </figure>
+        <figure class="plate">
+          <img src="images/lemon-caraway-cake.jpg" loading="lazy" width="2400" height="1792" alt="The lemon and caraway drizzle loaf on a chipped floral plate on the cream Formica table, glaze drizzled over the top, a purple Quality Street tin and a blue biro beside it, blue gingham tea towel to the side." />
+          <figcaption><span class="stamp">LEMON &amp; CARAWAY &middot; 12:06</span> Drizzled while warm so it soaks in. The tin is for the money.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="turn" aria-hidden="true"><span class="turn__tin">&#9707;</span> &frac14; turn &middot; +18&nbsp;min &middot; the top-left catches</div>
+
+  <section class="block" id="porch">
+    <p class="tick"><span>15:00</span> GMT</p>
+    <div class="block__body">
+      <h2>Out to the porch.</h2>
+      <p class="lede">Wrapped in brown paper, on the little table under a checked tea towel, behind the milk bottles. You take yours and leave the money. It has worked for fourteen years.</p>
+      <figure class="plate plate--wide">
+        <img src="images/porch-tray.jpg" loading="lazy" width="2400" height="1792" alt="The collection table on the pebbledash porch by a white front door: a metal tray of brown-paper parcels labelled scones, lemon drizzle and brownies, two milk bottles, a tin, a folded local newspaper, and a handwritten note taped to the wall reading 'Cakes and milk for collection — please help yourself and leave empty bottles. Thanks, Sue.'" />
+        <figcaption><span class="stamp">THE PORCH &middot; 15:14</span> Cash in the Quality&nbsp;Street tin, &ldquo;or the bank-transfer thing my grandson set up, if you must.&rdquo;</figcaption>
+      </figure>
+      <p class="hand hand--big">&ldquo;Help yourself, leave the empties. I&rsquo;m probably in the garden.&rdquo;</p>
+    </div>
+  </section>
+
+  <div class="turn" aria-hidden="true"><span class="turn__tin">&#9707;</span> &frac14; turn &middot; +18&nbsp;min &middot; the top-left catches</div>
+
+  <section class="block block--gone" id="gone">
+    <p class="tick"><span>18:00</span> GMT</p>
+    <div class="block__body">
+      <h2>Then it&rsquo;s gone.</h2>
+      <p class="lede">Small batches, arthritic hands, two days a week. When it&rsquo;s gone, it&rsquo;s gone, love. That&rsquo;s not a tactic. That&rsquo;s a wrist.</p>
+    </div>
+  </section>
+
+  <!-- HOW FAR: "within the sound of the bells." The delivery radius is defined by
+       St Swithun's church bells, not by miles. -->
+  <section class="bells" id="reach">
+    <div class="bells__rings" aria-hidden="true"><span></span><span></span><span></span><b>RH19</b></div>
+    <div class="bells__text">
+      <h2>As far as the bells carry.</h2>
+      <p>RH19 only. Walked round by Sue, or dropped off by Sandra next&nbsp;door. &ldquo;Within the sound of the bells&rdquo; &mdash; St&nbsp;Swithun&rsquo;s &mdash; and not a street further. A deliberately tiny radius. If you can&rsquo;t hear the church on a still morning, you&rsquo;re too far, and that&rsquo;s alright.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER: the landline and the Silvine pad. The only way in. No basket exists. -->
+  <section class="block order" id="order">
+    <p class="tick"><span>RING</span> RING</p>
+    <div class="block__body">
+      <h2>How you order.</h2>
+      <p class="lede">There is one way and it is the corded cream telephone in the hall. You say it, she writes it into the Silvine pad in looping blue biro, and she reads it back to you. Twice.</p>
+      <figure class="plate plate--wide">
+        <img src="images/order-book.jpg" loading="lazy" width="2400" height="1792" alt="A cream corded rotary telephone on a dark wood hall table beside an open red Silvine memo pad, filled with handwritten orders in blue biro — choc sponge for a birthday, a small lemon drizzle, a Victoria sponge with icing text, cupcakes — and a pencil resting on the page." />
+        <figcaption><span class="stamp">THE BOOK &middot; the only database</span> Every order, in biro, read back twice. No app has ever beaten it.</figcaption>
+      </figure>
+
+      <a class="phone phone--big" href="tel:+441342000000">
+        <span class="phone__pre">PHONE SUE &middot; BEFORE IT&rsquo;S GONE</span>
+        <span class="phone__num">01342&nbsp;<span>000&nbsp;000</span></span>
+        <span class="phone__post">Tuesdays &amp; Fridays are baking days &middot; phone the evening before for a special</span>
+      </a>
+
+      <dl class="facts">
+        <div><dt>Baking days</dt><dd>Tuesday &amp; Friday. That&rsquo;s it.</dd></div>
+        <div><dt>To pay</dt><dd>Cash in the Quality&nbsp;Street tin, or bank transfer (ask).</dd></div>
+        <div><dt>To collect</dt><dd>From the porch, under the tea towel, behind the milk.</dd></div>
+        <div><dt>How far</dt><dd>RH19, within the sound of the bells.</dd></div>
+      </dl>
+      <p class="disclaimer">The number above is illustrative &mdash; Sue is a portrait built for this brief, not a working line. 01342 is genuinely East&nbsp;Grinstead.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__pips" aria-hidden="true">&bull;&nbsp;&bull;&nbsp;&bull;&nbsp;&bull;&nbsp;&bull;&nbsp;&mdash;</p>
+  <p>S.&nbsp;PELHAM &middot; HOME BAKING &middot; EAST GRINSTEAD RH19 &middot; <span id="footclock">--:--</span>&nbsp;GMT</p>
+  <p class="foot__small">0&deg;&thinsp;0&prime;&thinsp;0&Prime; longitude &middot; baked on Greenwich Mean Time, the only time that matters &middot; within the sound of the bells</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
